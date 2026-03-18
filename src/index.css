@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 201 85% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 215 25% 25%;
+
+    --muted: 210 20% 92%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 201 85% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 201 85% 58%;
+
+    --radius: 0.75rem;
+
+    --neon: 201 85% 58%;
+    --neon-glow: 0 0 20px hsl(201 85% 58% / 0.35);
+    --neon-glow-strong: 0 0 40px hsl(201 85% 58% / 0.55);
+
+    --surface-1: 0 0% 100%;
+    --surface-2: 210 20% 97%;
+    --surface-3: 210 20% 94%;
+
+    --sidebar-background: 210 20% 97%;
+    --sidebar-foreground: 215 25% 20%;
+    --sidebar-primary: 201 85% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 92%;
+    --sidebar-accent-foreground: 215 25% 20%;
+    --sidebar-border: 210 20% 88%;
+    --sidebar-ring: 201 85% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .text-neon {
+    color: hsl(var(--neon));
+  }
+  .bg-neon {
+    background-color: hsl(var(--neon));
+  }
+  .border-neon {
+    border-color: hsl(var(--neon));
+  }
+  .glow {
+    box-shadow: var(--neon-glow);
+  }
+  .glow-strong {
+    box-shadow: var(--neon-glow-strong);
+  }
+  .glow-text {
+    text-shadow: 0 0 20px hsl(201 85% 58% / 0.4);
+  }
+  .surface-1 {
+    background-color: hsl(var(--surface-1));
+  }
+  .surface-2 {
+    background-color: hsl(var(--surface-2));
+  }
+  .surface-3 {
+    background-color: hsl(var(--surface-3));
+  }
+  .gradient-neon {
+    background: linear-gradient(135deg, hsl(201 85% 58%), hsl(201 85% 42%));
+  }
+  .gradient-dark {
+    background: linear-gradient(180deg, hsl(210 20% 98%), hsl(210 20% 94%));
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out forwards;
+}
